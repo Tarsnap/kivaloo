@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-""" Implentation of the kivaloo Wire protocol. """
+""" Implementation of the kivaloo Wire protocol. """
 
 import socket
 import struct

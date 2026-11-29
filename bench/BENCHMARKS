@@ -45,9 +45,10 @@ pairs, and repeatedly issues a RANGE request to get all key-value pairs in
 the data store.  Let N(T) be the number of key-value pairs read prior to
 time T.
 
-The output of the bulk extract benchmark is the value (N(60) - N(50))/10;
-this is representative of steady-state extract throughput for the relevant
-size of data store.
+The output of the bulk extract benchmark is the median, over the ten
+one-second intervals from T = 50 to T = 60, of N(T + 1) - N(T); this is
+representative of steady-state extract throughput for the relevant size of
+data store.
 
 The bulk extract benchmark can be run as
 # kivaloo-mkpairs N | bulk_insert /path/to/kvlds.sock >/dev/null
@@ -61,8 +62,9 @@ The bulk update benchmark starts with a data store containing 2^n key-value
 pairs, and repeatedly issues SET requests for all the keys to store new
 values.  Let N(T) be the number of completed SET requests at time T.
 
-The output of the bulk update benchmark is the value (N(60) - N(50))/10; this
-is representative of steady-state bulk update (ordered consecutive keys)
+The output of the bulk update benchmark is the median, over the ten
+one-second intervals from T = 50 to T = 60, of N(T + 1) - N(T); this is
+representative of steady-state bulk update (ordered consecutive keys)
 throughput for the relevant size of data store.
 
 The bulk update benchmark can be run as
@@ -79,9 +81,10 @@ The uniform random read benchmark starts with a data store containing 2^n
 key-value pairs, and repeatedly issues GET requests for random keys.  Let
 N(T) be the number of completed GET requests at time T.
 
-The output of the uniform random read benchmark is the value
-(N(150) - N(50))/100; this is representative of steady-state uniform random
-read throughput for the relevant size of data store.
+The output of the uniform random read benchmark is the median, over the 100
+one-second intervals from T = 50 to T = 150, of N(T + 1) - N(T); this is
+representative of steady-state uniform random read throughput for the
+relevant size of data store.
 
 The uniform random read benchmark can be run as
 # kivaloo-mkpairs N | bulk_insert /path/to/kvlds.sock >/dev/null
@@ -91,13 +94,14 @@ for N = 2^n.
 Uniform random mixed
 ====================
 
-The uniform random read benchmark starts with a data store containing 2^n
+The uniform random mixed benchmark starts with a data store containing 2^n
 key-value pairs, and alternates issuing GET requests and SET requests for
 random keys.  Let N(T) be the number of completed requests at time T.
 
-The output of the uniform random read benchmark is the value
-(N(150) - N(50))/100; this is representative of steady-state uniform random
-mixed (50% read, 50% update) throughput for the relevant size of data store.
+The output of the uniform random mixed benchmark is the median, over the 100
+one-second intervals from T = 50 to T = 150, of N(T + 1) - N(T); this is
+representative of steady-state uniform random mixed (50% read, 50% update)
+throughput for the relevant size of data store.
 
 The uniform random mixed benchmark can be run as
 # kivaloo-mkpairs N | bulk_insert /path/to/kvlds.sock >/dev/null
@@ -110,14 +114,15 @@ Hot-spot read
 The hot-spot read benchmark starts with a data store containing 2^n key-value
 pairs, repeatedly selects sets of 2^16 consecutive keys, and issues GET
 requests for those 2^16 keys in a random order.  Let N(T) be the number of
-complteed GET requests at time T.
+completed GET requests at time T.
 
-The output of the hot-spot read benchmark is the value (N(60) - N(50))/10;
-this is representative of read throughput with a large degree of spatial
-locality. (This is relevant, for example, in a backup service where each
-client system has an independent block storage space; it is very likely
-that after reading one block other blocks owned by the same system will
-be read in the near future.)
+The output of the hot-spot read benchmark is the median, over the ten
+one-second intervals from T = 50 to T = 60, of N(T + 1) - N(T); this is
+representative of read throughput with a large degree of spatial locality.
+(This is relevant, for example, in a backup service where each client system
+has an independent block storage space; it is very likely that after reading
+one block other blocks owned by the same system will be read in the near
+future.)
 
 The hot-spot read benchmark can be run as
 # kivaloo-mkpairs N | bulk_insert /path/to/kvlds.sock >/dev/null

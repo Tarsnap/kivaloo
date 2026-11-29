@@ -200,6 +200,12 @@ main(int argc, char * argv[])
 		exit(1);
 	}
 
+	/* Reject a workload with no keys. */
+	if (N == 0) {
+		warn0("Workload must contain at least one key");
+		exit(1);
+	}
+
 	/* Resolve the socket address and connect. */
 	if ((sas = sock_resolve(argv[1])) == NULL) {
 		warnp("Error resolving socket address: %s", argv[1]);

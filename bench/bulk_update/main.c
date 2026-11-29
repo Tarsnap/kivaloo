@@ -175,6 +175,17 @@ main(int argc, char * argv[])
 		exit(1);
 	}
 
+	/* Reject an empty workload before starting the benchmark. */
+	{
+		uint8_t buf[80];
+
+		if (fread(buf, 1, sizeof(buf), stdin) == 0) {
+			warn0("Workload must contain at least one key-value pair");
+			exit(1);
+		}
+		rewind(stdin);
+	}
+
 	/* Resolve the socket address and connect. */
 	if ((sas = sock_resolve(argv[1])) == NULL) {
 		warnp("Error resolving socket address: %s", argv[1]);

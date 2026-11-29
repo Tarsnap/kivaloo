@@ -130,8 +130,8 @@ bench_tick(struct bench * B, int * done)
 		B->tv_end.tv_usec = tv_now.tv_usec;
 	}
 
-	/* Have we finished a second? */
-	if (tv_cmp(tv_now, B->tv_end) > 0) {
+	/* Have we finished one or more seconds? */
+	while (tv_cmp(tv_now, B->tv_end) > 0) {
 		/* Prepare to record in a new position. */
 		B->tick_pos++;
 
@@ -141,9 +141,8 @@ bench_tick(struct bench * B, int * done)
 			goto done;
 		}
 
-		/* Set up the next second. */
-		B->tv_end.tv_sec = tv_now.tv_sec + 1;
-		B->tv_end.tv_usec = tv_now.tv_usec;
+		/* The next second starts where this one ended. */
+		B->tv_end.tv_sec += 1;
 	}
 
 	/* Record value in the current position. */

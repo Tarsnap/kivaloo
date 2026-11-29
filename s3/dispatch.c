@@ -172,6 +172,10 @@ gotrequest(void * cookie, int status)
 			R->maxrlen = R->R.r.get.maxlen;
 			break;
 		case PROTO_S3_RANGE:
+			/* A zero-length range has no valid HTTP Range header. */
+			if (R->R.r.range.len == 0)
+				goto drop1;
+
 			/* Construct a Range header. */
 			if (asprintf(&R->range, "bytes=%" PRIu64 "-%" PRIu64,
 			    (uint64_t)(R->R.r.range.offset),

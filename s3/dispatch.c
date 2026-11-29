@@ -264,9 +264,18 @@ callback_response(void * cookie, struct http_response * res)
 			goto err1;
 		break;
 	case PROTO_S3_GET:
-		/* Verify that we have a body and the ETag is correct. */
-		if ((res->body == NULL) || (s3_verifyetag(res) == 0))
-			res->status = 0;
+		/* Verify the ETag only for a complete 200 response. */
+		if ((res->status == 200) && (res->bodylen != (size_t)-1)) {
+			if (s3_verifyetag(res) == 0) {
+				res->status = 0;
+				res->bodylen = (size_t)-1;
+				res->body = NULL;
+			}
+		} else if (res->status != 200) {
+			/* Do not return an error body as object data. */
+			res->bodylen = (size_t)-1;
+			res->body = NULL;
+		}
 
 		/* Sanity check. */
 		assert((res->bodylen == (size_t)-1) ||

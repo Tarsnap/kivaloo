@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-""" Implentation of the kivaloo communication to KVLDS. """
+""" Implementation of the kivaloo communication to KVLDS. """
 
 import struct
 

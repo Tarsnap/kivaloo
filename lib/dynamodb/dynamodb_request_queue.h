@@ -27,7 +27,7 @@ void dynamodb_request_queue_log(struct dynamodb_request_queue *,
 
 /**
  * dynamodb_request_queue_setcapacity(Q, capacity):
- * Set the capacity of the DyanamoDB request queue to ${capacity} capacity
+ * Set the capacity of the DynamoDB request queue to ${capacity} capacity
  * units per second; use this value (along with ConsumedCapacity fields from
  * DynamoDB responses) to rate-limit requests after seeing a "Throughput
  * Exceeded" exception.  If passed a capacity of 0, the request rate will

@@ -26,7 +26,7 @@ usage(void)
 
 	fprintf(stderr, "usage: kivaloo-mux -t <target socket> "
 	    "-s <source socket> [-s <source socket> ...] "
-	    "[-n <max # connections] [-p <pidfile>]\n");
+	    "[-n <max # connections>] [-p <pidfile>]\n");
 	fprintf(stderr, "       kivaloo-mux --version\n");
 	exit(1);
 }

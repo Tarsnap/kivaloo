@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-""" Implentation of the kivaloo communication to LBS. """
+""" Implementation of the kivaloo communication to LBS. """
 
 import kivaloo.wire
 import kivaloo.servers

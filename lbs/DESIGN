@@ -29,7 +29,7 @@ event loop to handle communication, but hands off potentially-blocking disk
 operations to worker threads -- one thread for APPEND operations, one thread
 for FREE operations, and multiple threads for READ operations.  When a worker
 thread has completed an operation, it wakes up the master thread, which sends
-a reponse to the client and schdules more work for the thread (if there is
+a response to the client and schedules more work for the thread (if there is
 work queued awaiting an available thread).
 
 The standard pthreads routines are used for thread management and locking:

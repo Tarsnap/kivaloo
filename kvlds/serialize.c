@@ -257,6 +257,12 @@ deserialize(struct node * N, const uint8_t * buf, size_t buflen)
 			N->u.pairs[i].k = (struct kvldskey *)p;
 			if (buflen < kvldskey_serial_size(N->u.pairs[i].k))
 				goto err2;
+
+			/* Keys must be in strictly ascending order. */
+			if ((i > 0) && (kvldskey_cmp(N->u.pairs[i - 1].k,
+			    N->u.pairs[i].k) >= 0))
+				goto err2;
+
 			p += kvldskey_serial_size(N->u.pairs[i].k);
 			buflen -= kvldskey_serial_size(N->u.pairs[i].k);
 		}
@@ -298,6 +304,12 @@ deserialize(struct node * N, const uint8_t * buf, size_t buflen)
 			N->u.keys[i] = (struct kvldskey *)p;
 			if (buflen < kvldskey_serial_size(N->u.keys[i]))
 				goto err3;
+
+			/* Keys must be in strictly ascending order. */
+			if ((i > 0) && (kvldskey_cmp(N->u.keys[i - 1],
+			    N->u.keys[i]) >= 0))
+				goto err3;
+
 			p += kvldskey_serial_size(N->u.keys[i]);
 			buflen -= kvldskey_serial_size(N->u.keys[i]);
 		}

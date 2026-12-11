@@ -101,7 +101,7 @@ kvldskey_cmp2(const struct kvldskey * x, const struct kvldskey * y,
 
 /**
  * kvldskey_mlen(x, y):
- * For keys ${x} < ${y}, return the length of the matching prefix.
+ * Return the length of the matching prefix of keys ${x} and ${y}.
  */
 size_t
 kvldskey_mlen(const struct kvldskey * x, const struct kvldskey * y)
@@ -113,16 +113,11 @@ kvldskey_mlen(const struct kvldskey * x, const struct kvldskey * y)
 
 	/* Consider positions one by one. */
 	do {
-		/* If ${x} has length mlen, it can't match any further. */
-		if (x->len == mlen)
+		/* If either key has length mlen, it can't match further. */
+		if ((x->len == mlen) || (y->len == mlen))
 			break;
 
-		/*
-		 * ${y} is greater than ${x}, which is greater than their
-		 * shared ${mlen}-byte prefix; so ${y} must also have length
-		 * greater than ${mlen}.  Do the two keys match in their
-		 * next position?
-		 */
+		/* Do the two keys match in their next position? */
 		if (x->buf[mlen] != y->buf[mlen])
 			break;
 

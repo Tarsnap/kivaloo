@@ -315,12 +315,22 @@ deleteto_stop(struct deleteto * D)
 	D->shuttingdown = 1;
 
 	/* Wait for S3 operations to finish. */
-	rc = events_spin(&D->idle);
+	if ((rc = events_spin(&D->idle)) != 0)
+		goto err0;
 
 	/* Free the DeleteTo structure. */
 	free(D->bucket);
 	free(D);
 
+	/* Success! */
+	return (0);
+
+	/*
+	 * We don't free D in the error path, in case there are pending
+	 * callbacks holding references to it; until D->idle is nonzero
+	 * we can't assume that all operations have completed.
+	 */
+err0:
 	/* Return status from events_spin. */
 	return (rc);
 }

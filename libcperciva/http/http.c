@@ -181,10 +181,20 @@ static int
 addbody(struct http_cookie * H, uint8_t * buf, size_t buflen)
 {
 	size_t nalloc;
+	size_t maxalloc;
 	uint8_t * nbuf;
 
+	/*
+	 * Chunked bodies are read including the trailing CRLF (which is
+	 * stripped later), so the buffer may need to hold up to 2 bytes
+	 * more than the maximum body length.
+	 */
+	maxalloc = H->res_bodylen_max;
+	if (H->chunked && (maxalloc <= SIZE_MAX - 2))
+		maxalloc += 2;
+
 	/* The caller should make sure we don't exceed the maximum length. */
-	assert(H->res.bodylen + buflen <= H->res_bodylen_max);
+	assert(H->res.bodylen + buflen <= maxalloc);
 
 	/* Reallocate if necessary. */
 	if (H->res.bodylen + buflen > H->res_bodylen_alloc) {
@@ -196,8 +206,8 @@ addbody(struct http_cookie * H, uint8_t * buf, size_t buflen)
 			nalloc = H->res.bodylen + buflen;
 
 		/* Decrease if we've gone too far. */
-		if (nalloc > H->res_bodylen_max)
-			nalloc = H->res_bodylen_max;
+		if (nalloc > maxalloc)
+			nalloc = maxalloc;
 
 		/* Expand our memory allocation. */
 		if ((nbuf = realloc(H->res.body, nalloc)) == NULL)

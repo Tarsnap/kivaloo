@@ -31,12 +31,14 @@ endpoint_free(S3_SERVERPOOL S, size_t i)
 	sock_addr_free(serverpool_get(S, i)->sa);
 
 	/*
-	 * Copy the last endpoint over this one (if we're deleting the last
-	 * endpoint in the array, this turns out to be a no-op, of course).
+	 * Copy the last endpoint over this one, unless we're deleting
+	 * the last endpoint in the array.
 	 */
-	memcpy(serverpool_get(S, i),
-	    serverpool_get(S, serverpool_getsize(S) - 1),
-	    sizeof(struct s3_endpoint));
+	if (i + 1 < serverpool_getsize(S)) {
+		memcpy(serverpool_get(S, i),
+		    serverpool_get(S, serverpool_getsize(S) - 1),
+		    sizeof(struct s3_endpoint));
+	}
 
 	/* Delete the last endpoint (now that it's moved). */
 	serverpool_shrink(S, 1);

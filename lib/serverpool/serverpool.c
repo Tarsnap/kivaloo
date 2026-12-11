@@ -108,9 +108,9 @@ pruneaddrs(struct serverpool * P)
 	if (monoclock_get(&tv))
 		goto err0;
 
-	/* Iterate through the pool. */
-	for (i = 0; i < serverpool_addrs_getsize(P->A); i++) {
-		SPA = serverpool_addrs_get(P->A, i);
+	/* Iterate through the pool; count down to avoid missing anything. */
+	for (i = serverpool_addrs_getsize(P->A); i > 0; i--) {
+		SPA = serverpool_addrs_get(P->A, i - 1);
 
 		/*
 		 * Keep anything from the current or immediately previous
@@ -127,13 +127,22 @@ pruneaddrs(struct serverpool * P)
 		     (SPA->eol.tv_usec > tv.tv_usec)))
 			continue;
 
+		/* Always keep at least one address. */
+		if (serverpool_addrs_getsize(P->A) == 1)
+			continue;
+
 		/* Free this address. */
 		sock_addr_free(SPA->sa);
 
-		/* Replace this with the last structure. */
-		memcpy(SPA, serverpool_addrs_get(P->A,
-		    serverpool_addrs_getsize(P->A) - 1),
-		    sizeof(struct serverpool_addr));
+		/*
+		 * Replace this with the last structure, unless this is
+		 * already the last structure.
+		 */
+		if (i < serverpool_addrs_getsize(P->A)) {
+			memcpy(SPA, serverpool_addrs_get(P->A,
+			    serverpool_addrs_getsize(P->A) - 1),
+			    sizeof(struct serverpool_addr));
+		}
 
 		/* Shrink the array (now that the last element has moved). */
 		serverpool_addrs_shrink(P->A, 1);

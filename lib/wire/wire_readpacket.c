@@ -17,6 +17,7 @@ struct wait_cookie {
 	struct netbuf_read * R;
 	int (* callback)(void *, int);
 	void * cookie;
+	size_t pktlen;
 };
 
 MPOOL(wait_cookie, struct wait_cookie, 16);
@@ -125,6 +126,30 @@ err0:
 	return (NULL);
 }
 
+/*
+ * Wait for more of the packet to arrive.  We only ask the buffered
+ * reader to buffer up to 1 MB beyond the data already received, so
+ * that a packet header claiming a huge length does not cause a
+ * correspondingly huge allocation before any data arrives.
+ */
+static int
+wait_for_packet(struct wait_cookie * W)
+{
+	uint8_t * data;
+	size_t datalen;
+	size_t target;
+
+	/* How much data do we already have? */
+	netbuf_read_peek(W->R, &data, &datalen);
+
+	/* Wait for the whole packet, or 1 MB more, whichever is less. */
+	target = W->pktlen;
+	if (target - datalen > 1024 * 1024)
+		target = datalen + 1024 * 1024;
+
+	return (netbuf_read_wait(W->R, target, callback_wait_gotdata, W));
+}
+
 /* A header is available; parse it and wait for the entire packet. */
 static int
 callback_wait_gotheader(void * cookie, int status)
@@ -155,7 +180,8 @@ callback_wait_gotheader(void * cookie, int status)
 	len = be32dec(&data[8]);
 	if (len > SIZE_MAX - 20)
 		goto failed;
-	if (netbuf_read_wait(W->R, len + 20, callback_wait_gotdata, W))
+	W->pktlen = len + 20;
+	if (wait_for_packet(W))
 		goto failed;
 
 	/* Success! */
@@ -172,11 +198,13 @@ failed:
 	return (rc);
 }
 
-/* A packet is available; invoke the upstream callback. */
+/* Some packet data is available; invoke the upstream callback if complete. */
 static int
 callback_wait_gotdata(void * cookie, int status)
 {
 	struct wait_cookie * W = cookie;
+	uint8_t * data;
+	size_t datalen;
 	int rc;
 	int st;
 
@@ -185,6 +213,17 @@ callback_wait_gotdata(void * cookie, int status)
 		st = 1;
 	else
 		st = 0;
+
+	/* If the packet is incomplete, wait for more of it. */
+	if (st == 0) {
+		netbuf_read_peek(W->R, &data, &datalen);
+		if (datalen < W->pktlen) {
+			if (wait_for_packet(W))
+				st = 1;
+			else
+				return (0);
+		}
+	}
 
 	/* Invoke the upstream callback. */
 	rc = (W->callback)(W->cookie, st);

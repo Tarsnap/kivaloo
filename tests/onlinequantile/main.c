@@ -126,11 +126,14 @@ process_test(const char * filename)
 	}
 
 	/* Process lines in file. */
-	while (parse_line(fp, &instr, &val) == 0) {
+	int r;
+	while ((r = parse_line(fp, &instr, &val)) == 0) {
 		/* Process data. */
 		if (handle_line(oq, instr, val))
 			goto err2;
 	}
+	if (r < 0)
+		goto err2;
 
 	/* Clean up. */
 	onlinequantile_free(oq);

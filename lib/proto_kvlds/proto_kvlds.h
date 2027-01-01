@@ -200,17 +200,17 @@ int proto_kvlds_response_status(struct netbuf_write *, uint64_t, int);
 
 /* Convenience functions. */
 #define proto_kvlds_response_set(Q, ID)		\
-	proto_kvlds_response_status(Q, ID, 0)
+	proto_kvlds_response_status((Q), (ID), 0)
 #define proto_kvlds_response_cas(Q, ID, status)	\
-	proto_kvlds_response_status(Q, ID, status)
+	proto_kvlds_response_status((Q), (ID), (status))
 #define proto_kvlds_response_add(Q, ID, status)	\
-	proto_kvlds_response_status(Q, ID, status)
+	proto_kvlds_response_status((Q), (ID), (status))
 #define proto_kvlds_response_modify(Q, ID, status)	\
-	proto_kvlds_response_status(Q, ID, status)
+	proto_kvlds_response_status((Q), (ID), (status))
 #define proto_kvlds_response_delete(Q, ID)		\
-	proto_kvlds_response_status(Q, ID, 0)
+	proto_kvlds_response_status((Q), (ID), 0)
 #define proto_kvlds_response_cad(Q, ID, status)	\
-	proto_kvlds_response_status(Q, ID, status)
+	proto_kvlds_response_status((Q), (ID), (status))
 
 /**
  * proto_kvlds_response_get(Q, ID, status, value):

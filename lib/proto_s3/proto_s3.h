@@ -132,9 +132,9 @@ int proto_s3_response_status(struct netbuf_write *, uint64_t, int);
 
 /* Convenience functions. */
 #define proto_s3_response_put(Q, ID, status)		\
-	proto_s3_response_status(Q, ID, status)
+	proto_s3_response_status((Q), (ID), (status))
 #define proto_s3_response_delete(Q, ID, status)		\
-	proto_s3_response_status(Q, ID, status)
+	proto_s3_response_status((Q), (ID), (status))
 
 /**
  * proto_s3_response_data(Q, ID, status, len, buf):
@@ -148,10 +148,10 @@ int proto_s3_response_data(struct netbuf_write *, uint64_t, int,
 
 /* Convenience functions. */
 #define proto_s3_response_get(Q, ID, status, len, buf)		\
-	proto_s3_response_data(Q, ID, status, len, buf)
+	proto_s3_response_data((Q), (ID), (status), (len), (buf))
 #define proto_s3_response_range(Q, ID, status, len, buf)	\
-	proto_s3_response_data(Q, ID, status, len, buf)
+	proto_s3_response_data((Q), (ID), (status), (len), (buf))
 #define proto_s3_response_head(Q, ID, status, len)		\
-	proto_s3_response_data(Q, ID, status, len, NULL)
+	proto_s3_response_data((Q), (ID), (status), (len), NULL)
 
 #endif /* !PROTO_S3_H_ */

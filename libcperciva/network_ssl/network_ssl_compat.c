@@ -15,7 +15,7 @@
  * COMPATIBILITY: Behave like TLS_client_method().
  */
 const SSL_METHOD *
-network_ssl_compat_TLS_client_method()
+network_ssl_compat_TLS_client_method(void)
 {
 
 	return (SSLv23_client_method());
@@ -160,7 +160,7 @@ network_ssl_compat_read_ex(SSL * ssl, void * buf, size_t num,
 	/* Sanity check. */
 	assert(num > 0);
 
-	/* Reduce the number of bytes to write (if necessary). */
+	/* Reduce the number of bytes to read (if necessary). */
 	if (num > INT_MAX)
 		num = INT_MAX;
 

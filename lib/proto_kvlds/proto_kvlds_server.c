@@ -46,11 +46,11 @@ proto_kvlds_request_parse(const struct wire_packet * P,
 
 /* Macro for extracting a key and advancing the buffer position. */
 #define GRABKEY(dest, buf, buflen, bufpos, invalid) do {	\
-	if (bufpos == buflen)					\
+	if ((bufpos) == (buflen))				\
 		goto invalid;					\
-	dest = (struct kvldskey *)&buf[bufpos];			\
-	bufpos += kvldskey_serial_size(dest);			\
-	if (bufpos > buflen)					\
+	(dest) = (struct kvldskey *)&(buf)[(bufpos)];		\
+	(bufpos) += kvldskey_serial_size((dest));		\
+	if ((bufpos) > (buflen))				\
 		goto invalid;					\
 } while (0)
 

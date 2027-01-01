@@ -350,13 +350,17 @@ sock_addr_validate(const char * addr)
 	assert(addr != NULL);
 
 	/* Check for an empty address. */
-	if (strlen(addr) == 0) {
+	if (addr[0] == '\0') {
 		warn0("Empty socket address");
 		goto err0;
 	}
 
-	/* If this isn't a UNIX socket address, check for a missing hostname. */
-	if ((addr[0] != '/') && (addr[0] == ':')) {
+	/*
+	 * If this isn't a UNIX socket address, check for a missing hostname.
+	 * Since UNIX socket addresses start with a '/', they won't begin with
+	 * a ':' and thus there's no need to check for '/' explicitly.
+	 */
+	if (addr[0] == ':') {
 		warn0("No host in \"%s\"", addr);
 		goto err0;
 	}

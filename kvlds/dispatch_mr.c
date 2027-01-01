@@ -304,7 +304,7 @@ err0:
 }
 
 /* Operation types used in batch_run. */
-#define OP_NONE		-1
+#define OP_NONE		(-1)
 #define OP_ADD		0
 #define OP_MODIFY	1
 #define OP_DELETE	2

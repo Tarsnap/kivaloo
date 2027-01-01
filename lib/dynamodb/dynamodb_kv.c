@@ -9,9 +9,9 @@
 #include "dynamodb_kv.h"
 
 /* Helper macro for constructing strings. */
-#define COPYANDINCR(s, spos, s1) do {	\
-	memcpy(&s[spos], s1, strlen(s1));	\
-	spos += strlen(s1);			\
+#define COPYANDINCR(s, spos, s1) do {		\
+	memcpy(&(s)[(spos)], (s1), strlen(s1));	\
+	(spos) += strlen(s1);			\
 } while (0)
 
 /**

@@ -173,7 +173,7 @@ sgetline(uint8_t * buf, size_t buflen, size_t * bufpos, size_t * linelen)
 	*bufpos += *linelen + 2;
 
 	/* Return string. */
-	return (char *)(s);
+	return ((char *)s);
 }
 
 /* Add data to the body buffer. */
@@ -455,6 +455,12 @@ gotheaders(struct http_cookie * H, uint8_t * buf, size_t buflen)
 
 	/* Consume the headers from the buffered reader. */
 	netbuf_read_consume(H->R, H->res_headlen);
+
+	/*
+	 * We consumed the headers so we can no longer say that "\r\n\r\n"
+	 * does not appear before any particular point.
+	 */
+	H->hepos = 0;
 
 	/* Count header lines. */
 	for (H->res.nheaders = 0, bufpos = 0;

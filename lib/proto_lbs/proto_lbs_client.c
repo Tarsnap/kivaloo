@@ -43,7 +43,7 @@ struct free_cookie {
 
 /* Macro for simplifying response-parsing errors. */
 #define BAD(rtype, ftype)	do {				\
-	warn0("Received %s response with %s", rtype, ftype);	\
+	warn0("Received %s response with %s", (rtype), (ftype));\
 	goto failed;						\
 } while (0)
 

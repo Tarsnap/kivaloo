@@ -128,13 +128,13 @@ int proto_dynamodb_kv_response_status(struct netbuf_write *, uint64_t, int);
 
 /* Convenience functions. */
 #define proto_dynamodb_kv_response_put(Q, ID, status)		\
-	proto_dynamodb_kv_response_status(Q, ID, status)
+	proto_dynamodb_kv_response_status((Q), (ID), (status))
 #define proto_dynamodb_kv_response_delete(Q, ID, status)	\
-	proto_dynamodb_kv_response_status(Q, ID, status)
+	proto_dynamodb_kv_response_status((Q), (ID), (status))
 #define proto_dynamodb_kv_response_icas(Q, ID, status)		\
-	proto_dynamodb_kv_response_status(Q, ID, status)
+	proto_dynamodb_kv_response_status((Q), (ID), (status))
 #define proto_dynamodb_kv_response_create(Q, ID, status)	\
-	proto_dynamodb_kv_response_status(Q, ID, status)
+	proto_dynamodb_kv_response_status((Q), (ID), (status))
 
 /**
  * proto_dynamodb_kv_response_data(Q, ID, status, len, buf):
@@ -147,8 +147,8 @@ int proto_dynamodb_kv_response_data(struct netbuf_write *, uint64_t, int,
 
 /* Convenience functions. */
 #define proto_dynamodb_kv_response_get(Q, ID, status, len, buf)		\
-	proto_dynamodb_kv_response_data(Q, ID, status, len, buf)
+	proto_dynamodb_kv_response_data((Q), (ID), (status), (len), (buf))
 #define proto_dynamodb_kv_response_getc(Q, ID, status, len, buf)	\
-	proto_dynamodb_kv_response_data(Q, ID, status, len, buf)
+	proto_dynamodb_kv_response_data((Q), (ID), (status), (len), (buf))
 
 #endif /* !PROTO_DYNAMODB_KV_H_ */

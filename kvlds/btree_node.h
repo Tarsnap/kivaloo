@@ -23,10 +23,10 @@ struct node;
 struct node * btree_node_mknode(struct btree *, unsigned int, int, size_t,
     const struct kvldskey **, struct node **, struct kvpair_const *);
 #define btree_node_mkleaf(T, nkeys, pairs)			\
-	btree_node_mknode(T, NODE_TYPE_LEAF, 0, nkeys, NULL, NULL, pairs)
+	btree_node_mknode((T), NODE_TYPE_LEAF, 0, (nkeys), NULL, NULL, (pairs))
 #define btree_node_mkparent(T, height, nkeys, keys, children)	\
-	btree_node_mknode(T, NODE_TYPE_PARENT,			\
-	    height, nkeys, keys, children, NULL)
+	btree_node_mknode((T), NODE_TYPE_PARENT,		\
+	    (height), (nkeys), (keys), (children), NULL)
 
 /**
  * btree_node_lock(T, N):
